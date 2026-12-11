@@ -6,7 +6,15 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     include: ["src/**/*.test.ts"],
-    reporters: ["tree"], // one line per test: your checkpoints
+    reporters: ["tree"],
     setupFiles: ["src/setupTests.ts"],
+  },
+  build: {
+    rolldownOptions: {
+      input: {
+        menu: "index.html",
+        basket: "basket.html",
+      },
+    },
   },
 });
