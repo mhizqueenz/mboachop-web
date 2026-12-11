@@ -1,0 +1,37 @@
+import type {
+  Money,
+  Meal,
+  Product,
+} from "./catalogue.ts";
+
+export const isMeal = (
+  product: Product,
+): product is Meal =>
+  product.type === "Meal";
+
+export interface MealFilter {
+  spicy?: boolean;
+  maxPrice?: Money;
+}
+
+export function mealsFor(
+  products: readonly Product[],
+  {
+    spicy,
+    maxPrice,
+  }: MealFilter = {},
+): Meal[] {
+  return products
+    .filter(isMeal)
+    .filter((m) => m.available)
+    .filter(
+      (m) =>
+        spicy === undefined ||
+        m.spicy === spicy,
+    )
+    .filter(
+      (m) =>
+        maxPrice === undefined ||
+        m.priceFcfa <= maxPrice,
+    );
+}
